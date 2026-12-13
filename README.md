@@ -1,39 +1,56 @@
-# Journal de bord : Examens et surveillances
+# UIN-Campus : Examens et surveillances
 
-Équipe : Halima, Fatoumata, Hadiza
+Application console en C++ moderne pour organiser les examens d'un établissement
+universitaire : sessions, épreuves, affectation des salles, répartition des
+étudiants, surveillances, convocations et plannings, avec import et export CSV.
 
-## Suivi des étapes
+Projet intégrateur de Programmation Orientée Objet en C++ (sujet 5),
+Université Islamique du Niger, année universitaire 2026-2027.
 
-| Étape | Contenu | Date prévue | État |
-|---|---|---|---|
-| Socle commun de l'équipe | Types partagés, exceptions, lecture CSV, contrat technique, projet qui compile | 15 déc. | à faire |
-| Dossier de conception | Diagramme de classes et description des classes | 14 déc. | à faire |
-| Version intermédiaire (v1.1) | Charger les données, créer une épreuve, affecter une salle, sauvegarder, recharger | 19 déc. | à faire |
-| Remise finale (v2.0) | Projet complet, rapport, README | 30 déc. | à faire |
+## Équipe
 
-## Point du 12 déc.
+- Halima : gestion académique (étudiants, enseignants, UE, inscriptions)
+- Fatoumata : examens et salles (sessions, épreuves, salles, conflits)
+- Hadiza : surveillances et documents (surveillances, convocations, exports)
 
-**Travail réalisé**
-- Nous avons tenté d'intégrer le socle UIN-Campus à notre projet. Difficulté : le socle
-  n'était pas terminé, et nous avons toutes la même copie de ce travail inachevé.
-  Plutôt que d'intégrer un socle incomplet, avec des erreurs, ou de devoir le modifier
-  après l'intégration, nous avons choisi de développer le projet de façon autonome,
-  avec nos propres classes Etudiant, Enseignant et UE.
-- Le travail est réparti par domaine : gestion académique, examens et salles,
-  surveillances et documents.
-- Hadiza : dépôt GitHub créé (privé), avec invitations envoyées à Halima et Fatoumata.
-- Hadiza : arborescence, CMake et premier programme. Le projet compile (GCC 14.2,
-  CMake 3.28) et le programme de vérification affiche OK.
-- Hadiza : branches main et develop envoyées sur GitHub.
+## Prérequis
 
-**Décisions**
-- Trois couches : Interface, Service, Domaine, plus un dossier common pour les
-  éléments partagés.
-- Cinq branches : main, develop, partie-1, partie-2, partie-3.
-- Fusion dans develop au moins tous les 3 jours, après relecture par un autre membre.
-- Le socle commun doit être validé par les trois membres d'ici le 15 décembre.
+- CMake 3.20 ou plus
+- GCC 14 ou plus (C++23), ou Clang 18 ou plus
 
-**Prochain point (15 déc.)**
-- Exceptions communes et lecture CSV
-- Types partagés (Creneau)
-- Diagramme de classes et contrat technique
+## Construction
+
+    cmake -B build
+    cmake --build build
+
+## Utilisation
+
+    ./build/uin-examens
+
+## Vérification
+
+    ./build/verification
+
+Le programme exécute les cas de vérification et affiche OK ou ECHEC pour chacun.
+
+## Organisation du dépôt
+
+    include/    en-têtes (.hpp) : common, domaine, service, interface
+    src/        implémentations (.cpp) et main.cpp
+    data/       fichiers CSV : import (exemples) et export (générés)
+    docs/       conception, diagramme de classes, rapport
+    tests/      programme de vérification
+
+Architecture en trois couches : Interface, Service, Domaine.
+Le dossier common contient le socle commun de l'équipe (types partagés,
+exceptions, lecture CSV).
+
+## Documentation
+
+- Journal de bord : JOURNAL.md
+- Contrat technique commun : CONTRAT_TECHNIQUE.md
+
+## État du projet
+
+En cours de réalisation. Les fonctionnalités réalisées et les limites connues
+seront précisées avant la remise du 30 décembre 2026.
