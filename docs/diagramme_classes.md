@@ -111,7 +111,7 @@ class SessionNormale
 class SessionRattrapage
 Session <|-- SessionNormale
 Session <|-- SessionRattrapage
--vector~Place~places
+
 
 class Epreuve {
 -string id
