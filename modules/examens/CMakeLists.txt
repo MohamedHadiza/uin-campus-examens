@@ -9,7 +9,7 @@ add_library(uincampus_examens ${EXAMENS_SOURCES})
 
 target_include_directories(uincampus_examens PUBLIC include)
 target_compile_features(uincampus_examens PUBLIC cxx_std_23)
-target_link_libraries(uincampus_examens PRIVATE uincampus_options)
+target_link_libraries(uincampus_examens PUBLIC uincampus_core PRIVATE uincampus_options)
 
 # Application console
 add_executable(uin-examens app/main.cpp)
