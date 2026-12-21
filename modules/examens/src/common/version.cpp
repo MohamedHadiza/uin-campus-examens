@@ -1,4 +1,4 @@
-#include "common/version.hpp"
+#include "uincampus/examens/common/version.hpp"
 
 namespace uin::examens {
 
