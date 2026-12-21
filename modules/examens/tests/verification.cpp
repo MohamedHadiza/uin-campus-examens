@@ -1,6 +1,6 @@
 #include <iostream>
 
-#include "common/version.hpp"
+#include "uincampus/examens/common/version.hpp"
 
 int main() {
     const bool ok = !uin::examens::version().empty();
