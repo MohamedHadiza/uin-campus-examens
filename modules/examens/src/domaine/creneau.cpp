@@ -1,5 +1,5 @@
-#include "domaine/creneau.hpp"
-#include "common/exceptions/erreurs.hpp"
+#include "uincampus/examens/domaine/creneau.hpp"
+#include "uincampus/examens/common/exceptions/erreurs.hpp"
 
 #include <ostream>
 #include <string_view>

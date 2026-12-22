@@ -1,5 +1,5 @@
-#include "domaine/session.hpp"
-#include "common/exceptions/erreurs.hpp"
+#include "uincampus/examens/domaine/session.hpp"
+#include "uincampus/examens/common/exceptions/erreurs.hpp"
 
 #include <ostream>
 

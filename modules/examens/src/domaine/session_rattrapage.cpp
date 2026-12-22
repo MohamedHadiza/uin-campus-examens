@@ -1,5 +1,5 @@
-#include "domaine/session_rattrapage.hpp"
-#include "common/exceptions/erreurs.hpp"
+#include "uincampus/examens/domaine/session_rattrapage.hpp"
+#include "uincampus/examens/common/exceptions/erreurs.hpp"
 
 namespace uin::examens {
 

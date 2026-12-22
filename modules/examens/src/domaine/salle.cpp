@@ -1,5 +1,5 @@
-#include "domaine/salle.hpp"
-#include "common/exceptions/erreurs.hpp"
+#include "uincampus/examens/domaine/salle.hpp"
+#include "uincampus/examens/common/exceptions/erreurs.hpp"
 
 #include <ostream>
 
