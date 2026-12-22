@@ -50,3 +50,17 @@
 **Prochain point (15 déc.)**
 - Socle commun validé et fusionné dans develop
 - Diagramme de classes
+
+## Point du 18 déc.
+
+**Travail réalisé**
+- Halima : diagramme de classes de toute l'équipe écrit en Mermaid et envoyé le 13 déc. sur la branche YACOUBA (docs/diagramme_classes.md). Il contient les classes académiques (Personne abstraite, Etudiant, Enseignant, UE, Inscription), les services (EtudiantService, EnseignantService, UEService, InscriptionService), les exceptions communes (ErreurExamens et ses six classes filles), Creneau, LecteurCsv, et un brouillon des parties de Fatoumata et Hadiza à faire valider.
+
+**Difficultés**
+- Halima : fautes de nommage dans le diagramme (majuscules, espaces manquants, « ; » au lieu de « : ») qui créaient des classes fantômes. Solution : vérification avec grep, correction avec sed. L'extension Mermaid de VS Code n'a pas pu s'installer (erreur ETIMEDOUT) : le dessin est vérifié sur GitHub.
+
+**Décisions**
+- Halima : Personne est abstraite avec un destructeur virtuel, car Etudiant et Enseignant partagent matricule, nom et prénom.
+- Halima : liens par identifiant (matricule, code d'UE) et non par objet, pour éviter les copies et simplifier le CSV.
+- Halima : ajout proposé d'un UEService, absent du cahier, parce que personne ne gérait les UE.
+- Halima : std::optional pour une recherche sans résultat, exception pour une règle violée.
