@@ -7,11 +7,17 @@ universitaire : sessions, épreuves, affectation des salles, répartition des
 Projet intégrateur de Programmation Orientée Objet en C++ (sujet 5),
 Université Islamique du Niger, année universitaire 2026-2027.
 
+## Socle UIN-Campus
+
+Le projet s'appuie sur le socle UIN-Campus, intégré au dépôt. Ses classes (étudiants,
+enseignants, UE) sont utilisées telles quelles, sans modification. Notre module les
+utilise par identifiant (matricule, code d'UE).
+
 ## Équipe
 
-- Halima : gestion académique (étudiants, enseignants, UE, inscriptions)
-- Fatoumata : examens et salles (sessions, épreuves, salles, conflits)
-- Hadiza : surveillances et documents (surveillances, convocations, exports)
+- Halima : couche Domaine (classes et règles métier)
+- Fatoumata : couche Services (fichiers CSV, répartition des surveillances, rapports)
+- Hadiza : couche Application et qualité (menu, exceptions, programme de vérification)
 
 ## Prérequis
 
@@ -20,35 +26,37 @@ Université Islamique du Niger, année universitaire 2026-2027.
 
 ## Construction
 
-    cmake -B build
-    cmake --build build
+    cmake --preset debug
+    cmake --build --preset debug
+
+Le preset debug active les sanitizers. Le preset release construit sans.
 
 ## Utilisation
 
-    ./build/uin-examens
+    ./build/debug/modules/examens/uin-examens
 
 ## Vérification
 
-    ./build/verification
-
-Le programme exécute les cas de vérification et affiche OK ou ECHEC pour chacun.
+    ctest --preset debug
 
 ## Organisation du dépôt
 
-    include/    en-têtes (.hpp) : common, domaine, service, interface
-    src/        implémentations (.cpp) et main.cpp
-    data/       fichiers CSV : import (exemples) et export (générés)
-    docs/       conception, diagramme de classes, rapport
-    tests/      programme de vérification
+    app/, include/, src/      socle UIN-Campus (non modifié)
+    modules/examens/          notre module
+        app/                  point d'entrée : le menu console
+        include/              en-têtes du module
+        src/                  implémentation du module
+        tests/                programme de vérification
+        donnees/              jeux de données d'exemple (CSV)
+    docs/                     conception, diagramme de classes, rapport
+    build/                    fichiers de compilation (non versionnés)
 
-Architecture en trois couches : Interface, Service, Domaine.
-Le dossier common contient le socle commun de l'équipe (types partagés,
-exceptions, lecture CSV).
+Le socle n'est pas modifié : tout notre code est dans modules/examens/.
 
 ## Documentation
 
+- Dossier de conception : docs/conception.md
 - Journal de bord : JOURNAL.md
-- Contrat technique commun : CONTRAT_TECHNIQUE.md
 
 ## État du projet
 

@@ -4,13 +4,13 @@
 
 ## Suivi des étapes
 
-| Étape | Contenu | Date prévue | État |
-|---|---|---|---|
-| Socle commun de l'équipe | Types partagés, exceptions, lecture CSV, contrat technique, projet qui compile | 15 déc. | en cours |
-| Dossier de conception | Diagramme de classes et description des classes | 14 déc. | à faire |
-| Version intermédiaire (v1.1) | Charger les données, créer une épreuve, affecter une salle, sauvegarder, recharger | 19 déc. | à faire |
-| Remise finale (v2.0) | Projet complet, rapport, README | 30 déc. | à faire |
-
+| Étape | Contenu | État |
+|---|---|---|
+| Intégration du socle UIN-Campus | Le socle est intégré au dépôt, ses classes sont utilisées sans modification | fait |
+| Répartition du travail par couche | Domaine, Services, Application et qualité | fait |
+| Dossier de conception | Diagramme de classes à reprendre avec les classes du socle | à refaire |
+| Version intermédiaire (v1.1) | Charger les données, créer une épreuve, affecter une salle, sauvegarder, recharger | à faire |
+| Remise finale (v2.0) | Projet complet, rapport | à faire |
 ## Point du 12 déc.
 
 **Travail réalisé**
@@ -64,3 +64,16 @@
 - Halima : liens par identifiant (matricule, code d'UE) et non par objet, pour éviter les copies et simplifier le CSV.
 - Halima : ajout proposé d'un UEService, absent du cahier, parce que personne ne gérait les UE.
 - Halima : std::optional pour une recherche sans résultat, exception pour une règle violée.
+
+## Point du 22 déc.
+
+**Travail réalisé**
+- Le socle UIN-Campus est finalement intégré au projet. Nous utilisons ses classes
+  plutôt que d'en écrire de nouvelles.
+
+**Décisions**
+- Nous avons changé de plan : le projet n'est plus autonome, il s'appuie sur le socle
+  intégré, qui reste inchangé.
+- Nous avons aussi changé la répartition du travail : elle se fait désormais par couche
+  (Domaine, Services, Application et qualité) et non plus par domaine fonctionnel.
+  Le contrat technique est supprimé, car cette répartition est plus simple à coordonner.
