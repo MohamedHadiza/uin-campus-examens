@@ -70,6 +70,7 @@
 **Travail réalisé**
 - Le socle UIN-Campus est finalement intégré au projet. Nous utilisons ses classes
   plutôt que d'en écrire de nouvelles.
+  Essai de fusion de develop dans main : aucun conflit. La fusion définitive aura lieu le 28 décembre, après les tests.
 
 **Décisions**
 - Nous avons changé de plan : le projet n'est plus autonome, il s'appuie sur le socle
