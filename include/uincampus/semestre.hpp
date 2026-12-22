@@ -1,5 +1,6 @@
 #pragma once
 
+#include "uincampus/erreurs.hpp"
 #include "uincampus/ue.hpp"
 
 #include <memory>
@@ -14,13 +15,13 @@ namespace uin {
 /// Invariants : libellé non vide ; codes d'UE uniques.
 class Semestre {
   public:
-    /// @throws std::invalid_argument si le libellé est vide
+    /// @throws std::invalid_argument si le libellé est vide ou ne contient que des espaces
     explicit Semestre(std::string libelle);
 
     [[nodiscard]] const std::string& libelle() const noexcept { return libelle_; }
 
     /// Ajoute une UE au programme et renvoie l'UE partagée.
-    /// @throws std::invalid_argument si une UE de même code existe déjà
+    /// @throws ConflitDonnees si une UE de même code existe déjà
     std::shared_ptr<const UE> ajouterUE(UE ue);
 
     /// UE de ce code, ou nullptr.

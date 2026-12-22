@@ -2,6 +2,7 @@
 #include "uincampus/erreurs.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <format>
 #include <iostream>
 #include <sstream>
@@ -23,10 +24,16 @@ namespace {
 
 std::optional<int> versEntier(std::string_view texte)
 {
-    std::istringstream flux{std::string{texte}};
+    const std::string copie{texte};
+    std::istringstream flux{copie};
+    flux >> std::ws;
     int valeur{};
     char reste{};
-    if (!(flux >> valeur) || (flux >> reste)) {
+    if (!(flux >> valeur)) {
+        return std::nullopt;
+    }
+    flux >> std::ws;
+    if (flux.get(reste)) {
         return std::nullopt;
     }
     return valeur;
@@ -39,6 +46,15 @@ std::expected<double, std::string> versReel(std::string_view texte)
 #endif
 {
     std::string copie{texte};
+    const std::size_t debut = copie.find_first_not_of(" \t\r\n");
+    if (debut == std::string::npos) {
+#if defined(__clang__)
+        return std::string{std::format("« {} » n'est pas un nombre (ex. 12.5 ou 12,5)", texte)};
+#else
+        return std::unexpected(std::format("« {} » n'est pas un nombre (ex. 12.5 ou 12,5)", texte));
+#endif
+    }
+    copie = copie.substr(debut, copie.find_last_not_of(" \t\r\n") - debut + 1);
     std::ranges::replace(copie, ',', '.');
     std::istringstream flux{copie};
     double valeur{};
@@ -48,6 +64,13 @@ std::expected<double, std::string> versReel(std::string_view texte)
         return std::string{std::format("« {} » n'est pas un nombre (ex. 12.5 ou 12,5)", texte)};
 #else
         return std::unexpected(std::format("« {} » n'est pas un nombre (ex. 12.5 ou 12,5)", texte));
+#endif
+    }
+    if (!std::isfinite(valeur)) {
+#if defined(__clang__)
+        return std::string{std::format("« {} » n'est pas un nombre fini", texte)};
+#else
+        return std::unexpected(std::format("« {} » n'est pas un nombre fini", texte));
 #endif
     }
     return valeur;

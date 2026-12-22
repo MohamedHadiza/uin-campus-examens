@@ -1,5 +1,6 @@
 #include "uincampus/ue.hpp"
 
+#include <cmath>
 #include <format>
 #include <stdexcept>
 #include <utility>
@@ -22,16 +23,16 @@ UE::UE(std::string code, std::string intitule, int credits, double coefficient,
       coefficient_{coefficient},
       evaluation_{evaluation ? std::move(evaluation) : examenSeulParDefaut()}
 {
-    if (code_.empty()) {
+    if (code_.find_first_not_of(" \t\r\n") == std::string::npos) {
         throw std::invalid_argument("UE : le code est obligatoire");
     }
-    if (intitule_.empty()) {
+    if (intitule_.find_first_not_of(" \t\r\n") == std::string::npos) {
         throw std::invalid_argument("UE : l'intitulé est obligatoire");
     }
     if (credits_ <= 0) {
         throw std::invalid_argument("UE : le nombre de crédits doit être strictement positif");
     }
-    if (!(coefficient_ > 0.0)) {
+    if (!std::isfinite(coefficient_) || !(coefficient_ > 0.0)) {
         throw std::invalid_argument("UE : le coefficient doit être strictement positif");
     }
 }

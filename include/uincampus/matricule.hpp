@@ -1,5 +1,7 @@
 #pragma once
 
+#include "uincampus/erreurs.hpp"
+
 #include <compare>
 #include <format>
 #include <iosfwd>
@@ -39,6 +41,7 @@ class Matricule::Generateur {
   public:
     Generateur(int annee, int dernierNumero = 0);
 
+    /// @throws CapaciteAtteinte si tous les numéros disponibles ont été utilisés
     [[nodiscard]] Matricule suivant();
     [[nodiscard]] int annee() const noexcept { return annee_; }
     [[nodiscard]] int dernierNumero() const noexcept { return dernierNumero_; }

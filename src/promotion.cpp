@@ -18,7 +18,7 @@ static_assert(std::is_nothrow_move_assignable_v<Etudiant>);
 
 Promotion::Promotion(std::string nom) : nom_{std::move(nom)}
 {
-    if (nom_.empty()) {
+    if (nom_.find_first_not_of(" \t\r\n") == std::string::npos) {
         throw std::invalid_argument("Promotion : le nom est obligatoire");
     }
 }
@@ -26,8 +26,8 @@ Promotion::Promotion(std::string nom) : nom_{std::move(nom)}
 void Promotion::inscrire(Etudiant etudiant)
 {
     if (estInscrit(etudiant.matricule())) {
-        throw std::invalid_argument(
-            std::format("Le matricule {} est déjà inscrit en {}", etudiant.matricule(), nom_));
+        throw ConflitDonnees{
+            std::format("Le matricule {} est déjà inscrit en {}", etudiant.matricule(), nom_)};
     }
     etudiants_.push_back(std::move(etudiant)); // transfert, aucune copie
 }

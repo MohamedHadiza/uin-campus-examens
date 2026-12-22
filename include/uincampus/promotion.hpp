@@ -1,5 +1,6 @@
 #pragma once
 
+#include "uincampus/erreurs.hpp"
 #include "uincampus/etudiant.hpp"
 
 #include <cstddef>
@@ -13,7 +14,7 @@ namespace uin {
 /// Invariants : nom non vide, matricules uniques.
 class Promotion {
   public:
-    /// @throws std::invalid_argument si le nom est vide
+    /// @throws std::invalid_argument si le nom est vide ou ne contient que des espaces
     explicit Promotion(std::string nom);
 
     [[nodiscard]] const std::string& nom() const { return nom_; }
@@ -21,7 +22,7 @@ class Promotion {
     [[nodiscard]] const std::vector<Etudiant>& etudiants() const { return etudiants_; }
 
     /// Inscrit un étudiant (paramètre puits : passer un temporaire ou utiliser std::move).
-    /// @throws std::invalid_argument si le matricule est déjà inscrit
+    /// @throws ConflitDonnees si le matricule est déjà inscrit
     void inscrire(Etudiant etudiant);
 
     [[nodiscard]] bool estInscrit(std::string_view matricule) const;

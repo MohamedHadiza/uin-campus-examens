@@ -36,11 +36,16 @@ bool Matricule::estValide(std::string_view texte)
         return false;
     }
     for (std::size_t i{1}; i < suite.size(); ++i) {
-        if (i != 5 && !estChiffre(suite[i])) {
+        if (i == 5) {
+            continue;
+        }
+        if (!estChiffre(suite[i])) {
             return false;
         }
     }
-    return versEntier(suite.substr(6, 3)) >= 1;
+    const int annee = versEntier(suite.substr(1, 4));
+    const int numero = versEntier(suite.substr(6, 3));
+    return annee >= 1000 && annee <= 9999 && numero >= 1;
 }
 
 Matricule::Matricule(std::string texte) : texte_{std::move(texte)}
@@ -76,8 +81,8 @@ Matricule::Generateur::Generateur(int annee, int dernierNumero)
 Matricule Matricule::Generateur::suivant()
 {
     if (dernierNumero_ >= numeroMax) {
-        throw std::length_error(
-            std::format("Plus aucun numéro de matricule disponible pour {}", annee_));
+        throw CapaciteAtteinte{
+            std::format("Plus aucun numéro de matricule disponible pour {}", annee_)};
     }
     ++dernierNumero_;
     return Matricule{std::format("{}-{:04}-{:03}", prefixe, annee_, dernierNumero_)};
