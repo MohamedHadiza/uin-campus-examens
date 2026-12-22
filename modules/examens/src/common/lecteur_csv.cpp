@@ -1,8 +1,8 @@
-#include "common/lecteur_csv.hpp"
+#include "uincampus/examens/common/lecteur_csv.hpp"
 
 #include <fstream>
 
-#include "common/exceptions/erreurs.hpp"
+#include "uincampus/examens/common/exceptions/erreurs.hpp"
 
 namespace uin::examens {
 
