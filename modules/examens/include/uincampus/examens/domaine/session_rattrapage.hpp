@@ -1,6 +1,6 @@
 #pragma once
 
-#include "domaine/session.hpp"
+#include "uincampus/examens/domaine/session.hpp"
 
 namespace uin::examens {
 
