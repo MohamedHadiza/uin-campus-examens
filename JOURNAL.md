@@ -79,6 +79,7 @@
   (Domaine, Services, Application et qualité) et non plus par domaine fonctionnel.
   Le contrat technique est supprimé, car cette répartition est plus simple à coordonner.
 
+<<<<<<< HEAD
 - Halima : réorganisation des fichiers du domaine (`creneau.cpp`, `salle.cpp`, `session.cpp`, `session_normale.cpp`, `session_rattrapage.cpp`) dans `modules/examens/src/domaine/`.
 - Halima : alignement de tous les `#include` du domaine (y compris `lecteur_csv.cpp`, `session_normale.hpp` et `session_rattrapage.hpp`) sur `uincampus/examens/...`.
 - Halima : implémentation de la classe `Epreuve` (`epreuve.hpp` et `epreuve.cpp`) avec `id`, `idSession`, `codeUE`, composition avec `Creneau` et validation via `ErreurValidation`. Compilation vérifiée à 100 % avec `cmake --build build`.
@@ -88,3 +89,16 @@
 **Travail réalisé**
 - Halima : ouverture et fusion de la Pull Request #3 (`YACOUBA` -> `develop`) sans conflit. Synchronisation locale de `develop` et vérification du build (`cmake --build build` à 100 %).
 - Halima : ajout de `Place` (`place.hpp`, `place.cpp`) et `AffectationSalle` (`affectation_salle.hpp`, `affectation_salle.cpp`) dans le domaine, compilation CMake vérifiée à 100 % et fusion dans `develop`.
+=======
+## Point du 23 déc.
+
+**Travail réalisé**
+- Fatoumata : Convocation.hpp et Convocation.cpp créés. Convocation contient matricule, code UE, créneau, code salle et place. Elle refuse matricule vide, code UE vide, code salle vide et place <= 0.
+
+**Difficultés**
+- Fatoumata : ErreurExamens de C pas encore disponible. J'ai mis `std::invalid_argument` en attendant, à remplacer quand Hadiza le fournit.
+
+**Décisions**
+- Fatoumata : Convocation utilise Creneau de A au lieu de simples string pour la date, pour respecter le cahier.
+- Fatoumata : On reste sur 2 fichiers par jour pour finir avant dimanche prochain : Convocation aujourd'hui, Surveillance demain.
+>>>>>>> a0b78b5 (feat(examens): ajouter Convocation et mettre à jour JOURNAL.md)
