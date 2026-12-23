@@ -78,3 +78,12 @@
 - Nous avons aussi changé la répartition du travail : elle se fait désormais par couche
   (Domaine, Services, Application et qualité) et non plus par domaine fonctionnel.
   Le contrat technique est supprimé, car cette répartition est plus simple à coordonner.
+
+- Halima : réorganisation des fichiers du domaine (`creneau.cpp`, `salle.cpp`, `session.cpp`, `session_normale.cpp`, `session_rattrapage.cpp`) dans `modules/examens/src/domaine/`.
+- Halima : alignement de tous les `#include` du domaine (y compris `lecteur_csv.cpp`, `session_normale.hpp` et `session_rattrapage.hpp`) sur `uincampus/examens/...`.
+- Halima : implémentation de la classe `Epreuve` (`epreuve.hpp` et `epreuve.cpp`) avec `id`, `idSession`, `codeUE`, composition avec `Creneau` et validation via `ErreurValidation`. Compilation vérifiée à 100 % avec `cmake --build build`.
+
+## Point du 23 déc.
+
+**Travail réalisé**
+- Halima : ouverture et fusion de la Pull Request #3 (`YACOUBA` -> `develop`) sans conflit. Synchronisation locale de `develop` et vérification du build (`cmake --build build` à 100 %).
