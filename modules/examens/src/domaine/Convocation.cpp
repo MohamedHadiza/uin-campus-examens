@@ -7,7 +7,7 @@ namespace uin::examens {
 
 Convocation::Convocation(std::string matriculeEtudiant,
                          std::string codeUe,
-                         Creneau creneau,
+                         creneau creneau,
                          std::string codeSalle,
                          int place)
     : matriculeEtudiant_(std::move(matriculeEtudiant)),
@@ -39,7 +39,7 @@ const std::string& Convocation::codeUe() const noexcept {
     return codeUe_;
 }
 
-const Creneau& Convocation::creneau() const noexcept {
+const creneau& Convocation::creneau() const noexcept {
     return creneau_;
 }
 

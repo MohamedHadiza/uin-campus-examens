@@ -24,7 +24,7 @@ class Convocation {
   private:
     std::string matriculeEtudiant_;
     std::string codeUe_;
-    Creneau creneau_;
+    creneau creneau_;
     std::string codeSalle_;
     int place_;
 };
