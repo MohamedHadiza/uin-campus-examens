@@ -87,3 +87,4 @@
 
 **Travail réalisé**
 - Halima : ouverture et fusion de la Pull Request #3 (`YACOUBA` -> `develop`) sans conflit. Synchronisation locale de `develop` et vérification du build (`cmake --build build` à 100 %).
+- Halima : ajout de `Place` (`place.hpp`, `place.cpp`) et `AffectationSalle` (`affectation_salle.hpp`, `affectation_salle.cpp`) dans le domaine, compilation CMake vérifiée à 100 % et fusion dans `develop`.
