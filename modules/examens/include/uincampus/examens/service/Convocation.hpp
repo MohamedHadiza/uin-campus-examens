@@ -12,19 +12,19 @@ namespace uin::examens {
 // place > 0. Le créneau est toujours valide.
 class Convocation {
   public:
-    Convocation(std::string matriculeEtudiant, std::string codeUe, creneau creneau,
+    Convocation(std::string matriculeEtudiant, std::string codeUe, Creneau creneau,
                 std::string codeSalle, int place);
 
     [[nodiscard]] const std::string& matriculeEtudiant() const noexcept;
     [[nodiscard]] const std::string& codeUe() const noexcept;
-    [[nodiscard]] const creneau& creneau() const noexcept;
+    [[nodiscard]] const Creneau& creneau() const noexcept;
     [[nodiscard]] const std::string& codeSalle() const noexcept;
     [[nodiscard]] int place() const noexcept;
 
   private:
     std::string matriculeEtudiant_;
     std::string codeUe_;
-    creneau creneau_;
+    Creneau creneau_;
     std::string codeSalle_;
     int place_;
 };

@@ -90,15 +90,25 @@
 - Halima : ouverture et fusion de la Pull Request #3 (`YACOUBA` -> `develop`) sans conflit. Synchronisation locale de `develop` et vérification du build (`cmake --build build` à 100 %).
 - Halima : ajout de `Place` (`place.hpp`, `place.cpp`) et `AffectationSalle` (`affectation_salle.hpp`, `affectation_salle.cpp`) dans le domaine, compilation CMake vérifiée à 100 % et fusion dans `develop`.
 =======
+
 ## Point du 23 déc.
 
 **Travail réalisé**
-- Fatoumata : Convocation.hpp et Convocation.cpp créés. Convocation contient matricule, code UE, créneau, code salle et place. Elle refuse matricule vide, code UE vide, code salle vide et place <= 0.
+- Fatoumata : Convocation.hpp et Convocation.cpp créés dans service, en utilisant Creneau du membre A (domaine/creneau.hpp). Convocation contient matricule, code UE, créneau, code salle et place, et refuse les valeurs vides et place <= 0.
 
 **Difficultés**
-- Fatoumata : ErreurExamens de C pas encore disponible. J'ai mis `std::invalid_argument` en attendant, à remplacer quand Hadiza le fournit.
+- Fatoumata : Fichier d'erreur du membre C pas encore disponible. J'ai mis `std::invalid_argument` en attendant, à remplacer quand C le fournit.
 
 **Décisions**
-- Fatoumata : Convocation utilise Creneau de A au lieu de simples string pour la date, pour respecter le cahier.
-- Fatoumata : On reste sur 2 fichiers par jour pour finir avant dimanche prochain : Convocation aujourd'hui, Surveillance demain.
->>>>>>> a0b78b5 (feat(examens): ajouter Convocation et mettre à jour JOURNAL.md)
+- Fatoumata : Utiliser le vrai type `Creneau` de A, avec un grand C, au lieu d'écrire la date en simple texte.
+  
+## Point du 24 déc.
+
+**Travail réalisé**
+- Fatoumata : Surveillance.hpp et Surveillance.cpp créés dans service, en utilisant Creneau du membre A (domaine/creneau.hpp). Surveillance contient matricule enseignant, code UE, créneau et code salle, et refuse les valeurs vides.
+
+**Difficultés**
+- Fatoumata : Fichier d'erreur du membre C toujours pas disponible. J'ai gardé `std::invalid_argument` en attendant.
+
+**Décisions**
+- Fatoumata : Même structure que Convocation, mais sans place pour l'enseignant.
