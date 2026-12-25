@@ -15,10 +15,9 @@ utilise par identifiant (matricule, code d'UE).
 
 ## Équipe
 
-- Halima : couche Domaine (classes et règles métier)
-- Fatoumata : couche Services (fichiers CSV, répartition des surveillances, rapports)
-- Hadiza : couche Application et qualité (menu, exceptions, programme de vérification)
-
+- Halima : couche Domaine (classes et règles métier, exceptions du module)
+- Fatoumata : couche Services (fichiers CSV, répartition des surveillances)
+- Hadiza : couche Application et qualité (menu, programme de vérification, rapport)
 ## Prérequis
 
 - CMake 3.20 ou plus
@@ -35,9 +34,20 @@ Le preset debug active les sanitizers. Le preset release construit sans.
 
     ./build/debug/modules/examens/uin-examens
 
+Le programme affiche un menu numéroté. Chaque option se choisit en tapant son
+numéro ; une saisie invalide est redemandée avec une explication. `0` quitte le
+programme. La fin de la saisie (Ctrl+D) arrête le programme avec le code de retour 2.
+
 ## Vérification
 
-    ctest --preset debug
+    ctest --test-dir build/debug --output-on-failure
+
+Pour voir le résultat de chaque cas (OK ou ECHEC) :
+
+    ./build/debug/modules/examens/uincampus_examens_verification
+
+Le programme exécute dix cas : cas nominaux et limites, cas d'erreur et aller-retour
+par fichier. Il retourne 0 si tous les cas réussissent.
 
 ## Organisation du dépôt
 
