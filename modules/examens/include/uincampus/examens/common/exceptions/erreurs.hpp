@@ -1,15 +1,16 @@
 #pragma once
 
-#include <stdexcept>
 #include <string>
+
+#include <uincampus/erreurs.hpp>
 
 namespace uin::examens {
 
 // Role : classe mere de toutes les erreurs metier du module.
-// Invariant : porte toujours un message (herite de std::runtime_error).
-class ErreurExamens : public std::runtime_error {
+// Invariant : porte toujours un message (herite de uin::ErreurUIN).
+class ErreurExamens : public uin::ErreurUIN {
 public:
-    explicit ErreurExamens(const std::string& message) : std::runtime_error(message) {}
+    explicit ErreurExamens(const std::string& message) : uin::ErreurUIN(message) {}
 };
 
 // Role : donnee invalide ou hors limites.
