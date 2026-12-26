@@ -1,3 +1,4 @@
+// modules/examens/include/uincampus/examens/service/ExportSurveillances.hpp
 #pragma once
 
 #include <filesystem>
@@ -9,18 +10,15 @@
 namespace uin::examens {
 
 // Classe : ExportSurveillances
-// Rôle : exporter les surveillances en CSV.
-// Invariant : aucun, classe d'outils sans état.
+// Rôle : exporte le planning des surveillances au format CSV (séparateur ';', EF-C06).
+// Invariant : en cas d'erreur d'écriture, une exception est levée sans laisser de fichier tronqué.
 class ExportSurveillances {
   public:
-    ExportSurveillances() = delete;
-
     static void exporterCsv(std::ostream& sortie,
                             const std::vector<Surveillance>& surveillances);
 
-    // TODO(C) : remplacer par ErreurExamens quand C le fournit.
     static void exporterCsvFichier(const std::filesystem::path& chemin,
-                                   const std::vector<Surveillance>& surveillances);
+                                 const std::vector<Surveillance>& surveillances);
 };
 
 } // namespace uin::examens

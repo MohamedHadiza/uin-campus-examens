@@ -128,3 +128,17 @@
 **Décisions**
 - Fatoumata : Respecter exactement l'arborescence du cahier des charges pour mes fichiers, et garder les includes de A en domaine/ tant que A ne déplace pas ses fichiers.
 - Fatoumata : Avancer étape par étape, deux fichiers par deux fichiers.
+## Point du 26 déc.
+**Modifications par fichier**
+  - Fatoumata : `Surveillance.hpp` / `Surveillance.cpp` — Alignement des inclusions sur `uincampus/examens/service/Surveillance.hpp`, ajout d'un contrôle des champs CSV (rejet des chaînes vides et des caractères `;`, `\n`, `\r`), conservation de l'opérateur d'égalité par défaut et mise à jour des invariants.
+  - Fatoumata : `Convocation.hpp` / `Convocation.cpp` — Harmonisation avec le modèle étudiant (`matriculeEtudiant`, `nomEtudiant`, `codeUe`, `creneau`, `codeSalle`, `place`), validation `place > 0` et rejet des caractères interdits, ajout de `exporterCsv` (séparateur `;`).
+  - Fatoumata : `RepartiteurSurveillances.hpp` / `RepartiteurSurveillances.cpp` — Constructeur `explicit` avec défaut à 2 surveillants par salle, répartition gloutonne sans chevauchement de créneau ni doublon dans la même salle, réservation mémoire et absence de mutation en cas d'échec.
+  - Fatoumata : `RapportSurveillances.hpp` / `RapportSurveillances.cpp` — Prise en compte de la liste complète des enseignants (y compris ceux à 0 surveillance), calcul des charges min/max et de l'écart maximal, affichage du détail par surveillance.
+  - Fatoumata : `ExportSurveillances.hpp` / `ExportSurveillances.cpp` — Suppression de l'espace parasite en début de nom sur les fichiers d'export, ajout des en-têtes manquants (`<filesystem>`, `<vector>`), colonnes CSV complètes (`;`), vérification de l'état du flux et écriture via fichier temporaire + renommage.
+  - Fatoumata : `CMakeLists.txt` / `JOURNAL.md` — Mise à jour des références d'export sans espace et consignation de l'audit/intégration de la partie membre B.
+
+**Difficultés**
+  - Fatoumata : Espaces initiaux sur `ExportSurveillances.cpp` puis `ExportSurveillances.hpp` ayant provoqué des erreurs `fatal error` d'inclusion sous Ninja, ainsi que l'attente de standardisation des exceptions métier du membre C (`std::invalid_argument` / `std::runtime_error` provisoires).
+
+**Décisions**
+  - Fatoumata : Finaliser l'enregistrement des fichiers d'export renommés, vérifier `target_include_directories` dans `CMakeLists.txt`, relancer le build debug et compléter `verifier()` dans `verification.cpp` avec les cas de test de la partie B.

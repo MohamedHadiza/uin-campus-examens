@@ -1,35 +1,39 @@
+// modules/examens/include/uincampus/examens/service/RepartiteurSurveillances.hpp
 #pragma once
 
 #include <string>
 #include <vector>
 
-#include "uincampus/examens/domaine/creneau.hpp"
 #include "uincampus/examens/domaine/epreuve.hpp"
 #include "uincampus/examens/domaine/salle.hpp"
 #include "uincampus/examens/service/Surveillance.hpp"
 
 namespace uin::examens {
 
+// Structure : BesoinSurveillance
+// Rôle : décrit une paire (épreuve, salle) nécessitant des surveillants.
+// Invariant : l'épreuve et la salle correspondent à des entités valides.
+struct BesoinSurveillance {
+    Epreuve epreuve;
+    Salle salle;
+};
+
 // Classe : RepartiteurSurveillances
-// Rôle : affecter les enseignants aux épreuves, sans chevauchement.
-// Invariant : un enseignant ne surveille jamais deux épreuves
-// dont les créneaux se chevauchent.
+// Rôle : répartit équitablement les surveillances sans chevauchement (EXA-03).
+// Invariant : surveillantsParSalle_ > 0 (défaut 2) ; échec = aucune mutation d'état.
 class RepartiteurSurveillances {
   public:
-    RepartiteurSurveillances() = default;
+    explicit RepartiteurSurveillances(int surveillantsParSalle = 2);
 
-    [[nodiscard]] bool peutAffecter(const std::string& matriculeEnseignant,
-                                    const Creneau& creneau) const;
+    [[nodiscard]] int surveillantsParSalle() const noexcept;
 
-    // TODO(C) : remplacer par ErreurExamens quand C le fournit.
-    const Surveillance& affecter(std::string matriculeEnseignant,
-                                 const Epreuve& epreuve,
-                                 const Salle& salle);
-
-    [[nodiscard]] const std::vector<Surveillance>& surveillances() const noexcept;
+    // TODO(C) : remplacer std::runtime_error par ErreurExamens si standardisé.
+    [[nodiscard]] std::vector<Surveillance> repartir(
+        const std::vector<std::string>& matriculesEnseignants,
+        const std::vector<BesoinSurveillance>& besoins) const;
 
   private:
-    std::vector<Surveillance> surveillances_;
+    int surveillantsParSalle_ = 2;
 };
 
 } // namespace uin::examens
