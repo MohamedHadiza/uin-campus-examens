@@ -112,3 +112,19 @@
 
 **Décisions**
 - Fatoumata : Même structure que Convocation, mais sans place pour l'enseignant.
+## Point du 26 déc.
+
+**Travail réalisé**
+- Fatoumata (membre B) : Correction de ma partie selon le cahier des charges. Surveillance.hpp/.cpp, RepartiteurSurveillances.hpp/.cpp et Convocation.hpp/.cpp placés dans modules/examens/include/uincampus/examens/ et modules/examens/src/.
+- Fatoumata : RepartiteurSurveillances conforme à EXA-03 : nombre de surveillants par salle paramétrable (défaut 2), répartition gloutonne au moins chargé disponible, refus si un enseignant est déjà sur un créneau qui se chevauche, refus explicite si la répartition est impossible.
+- Fatoumata : Export CSV de ma partie préparé : planning_surveillants.csv et convocations.csv dans modules/examens/donnees/. Dossier donnees/ vérifié.
+
+**Difficultés**
+- Fatoumata : Au début, fichiers créés sans le cahier des charges sous les yeux (ImportSurveillances, ExportSurveillances, RapportSurveillances). Supprimés après correction, car l'import CSV est la partie du membre C (DepotCsv), et moi je suis chargée de l'export.
+- Fatoumata : Créneau pas encore mis dans les CSV, en attente de comment le membre A affiche un Creneau.
+- Fatoumata : Fichier d'erreur du membre C toujours pas disponible, std::invalid_argument gardé en attendant.
+- Fatoumata : main.cpp du module examens pas encore disponible, en attente pour brancher la création réelle des CSV dans donnees/.
+
+**Décisions**
+- Fatoumata : Respecter exactement l'arborescence du cahier des charges pour mes fichiers, et garder les includes de A en domaine/ tant que A ne déplace pas ses fichiers.
+- Fatoumata : Avancer étape par étape, deux fichiers par deux fichiers.
