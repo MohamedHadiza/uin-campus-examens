@@ -209,7 +209,7 @@ void verifierMembreB(Verificateur& v) {
             const Creneau c("2026-12-28", "08:00", 120);
             const std::vector<std::string> enseignants = {"ENS-1"};
             const std::vector<BesoinSurveillance> besoins = {
-                {Epreuve("INF201", c), Salle("S101", 30)},
+                {Epreuve("EPR-1", "SES-2026", "INF201", c), Salle("S101", 30)},
             };
             static_cast<void>(rep.repartir(enseignants, besoins));
         });
@@ -220,8 +220,8 @@ void verifierMembreB(Verificateur& v) {
         const Creneau c2("2026-12-28", "10:30", 120);
         const std::vector<std::string> enseignants = {"ENS-1", "ENS-2", "ENS-3"};
         const std::vector<BesoinSurveillance> besoins = {
-            {Epreuve("INF201", c1), Salle("S101", 30)},
-            {Epreuve("INF202", c2), Salle("S102", 30)},
+            {Epreuve("EPR-1", "SES-2026", "INF201", c1), Salle("S101", 30)},
+            {Epreuve("EPR-2", "SES-2026", "INF202", c2), Salle("S102", 30)},
         };
         const auto affectations = rep.repartir(enseignants, besoins);
         return affectations.size() == 4;

@@ -5,6 +5,7 @@
 #include <stdexcept>
 #include <string_view>
 #include <utility>
+#include <vector>
 
 namespace uin::examens {
 
@@ -78,6 +79,11 @@ void Convocation::exporterCsv(std::ostream& sortie,
                << c.creneau().duree_minutes() << ';'
                << c.codeSalle() << ';'
                << c.place() << '\n';
+    }
+    sortie.flush();
+    if (!sortie.good()) {
+        throw std::runtime_error(
+            "Erreur lors de l'ecriture du CSV des convocations");
     }
 }
 
