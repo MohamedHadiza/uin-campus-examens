@@ -20,6 +20,7 @@
 #include "uincampus/examens/service/importer_donnees.hpp"
 #include "uincampus/examens/domaine/session.hpp"
 
+
 using namespace uin::examens;
 
 namespace {
