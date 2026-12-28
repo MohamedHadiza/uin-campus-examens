@@ -2,6 +2,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -11,7 +12,7 @@
 #include "uincampus/examens/service/ExportSurveillances.hpp"
 #include "uincampus/examens/service/RepartiteurSurveillances.hpp"
 #include "uincampus/examens/service/Surveillance.hpp"
-#include "uincampus/examens/service/import_donnees.hpp"
+#include "uincampus/examens/service/importer_donnees.hpp"
 #include "uincampus/examens/domaine/session.hpp"
 
 using namespace uin::examens;
@@ -142,7 +143,13 @@ void listerSalles(const Etat& etat) {
 /// Répartit les surveillances entre les enseignants (2 surveillants par salle).
 void repartir(Etat& etat) {
     RepartiteurSurveillances repartiteur(2);
-    etat.surveillances = repartiteur.repartir(etat.epreuves, etat.enseignants, etat.salles);
+    std::vector<BesoinSurveillance> besoins;
+    for (const Epreuve& epreuve : etat.epreuves) {
+        for (const Salle& salle : etat.salles) {
+            besoins.push_back({epreuve, salle});
+        }
+    }
+    etat.surveillances = repartiteur.repartir(etat.enseignants, besoins);
     std::cout << etat.surveillances.size() << " surveillances réparties.\n";
 }
 
