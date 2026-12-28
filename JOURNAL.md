@@ -142,3 +142,5 @@
 
 **Décisions**
   - Fatoumata : Finaliser l'enregistrement des fichiers d'export renommés, vérifier `target_include_directories` dans `CMakeLists.txt`, relancer le build debug et compléter `verifier()` dans `verification.cpp` avec les cas de test de la partie B.
+
+  
