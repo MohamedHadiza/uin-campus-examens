@@ -1,32 +1,47 @@
-cmake_minimum_required(VERSION 3.20)
-project(uin_campus_examens LANGUAGES CXX)
+cmake_minimum_required(VERSION 3.25)
 
-set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
+project(UINCampus
+    VERSION 0.1.0
+    DESCRIPTION "Système de gestion académique de l'UIN"
+    LANGUAGES CXX)
 
-function(activer_avertissements cible)
-    if(MSVC)
-        target_compile_options(${cible} PRIVATE /W4)
-    else()
-        target_compile_options(${cible} PRIVATE -Wall -Wextra -Wpedantic)
-    endif()
-endfunction()
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-file(GLOB_RECURSE SOURCES_EXAMENS CONFIGURE_DEPENDS
-    src/common/*.cpp
-    src/domaine/*.cpp
-    src/service/*.cpp
-    src/interface/*.cpp)
+option(UIN_ACTIVER_SANITIZERS "Activer AddressSanitizer et UBSan" OFF)
 
-add_library(examens ${SOURCES_EXAMENS})
-target_include_directories(examens PUBLIC include)
-activer_avertissements(examens)
+# ---------------------------------------------------------------
+# Options communes à toutes les cibles du projet
+# ---------------------------------------------------------------
+add_library(uincampus_options INTERFACE)
+target_compile_features(uincampus_options INTERFACE cxx_std_23)
 
-add_executable(uin-examens src/main.cpp)
-target_link_libraries(uin-examens PRIVATE examens)
-activer_avertissements(uin-examens)
+if(MSVC)
+    target_compile_options(uincampus_options INTERFACE /W4 /permissive- /utf-8)
+else()
+    target_compile_options(uincampus_options INTERFACE
+        -Wall -Wextra -Wpedantic -Wshadow -Wconversion)
+endif()
 
-add_executable(verification tests/verification.cpp)
-target_link_libraries(verification PRIVATE examens)
-activer_avertissements(verification)
+if(UIN_ACTIVER_SANITIZERS AND NOT MSVC)
+    target_compile_options(uincampus_options INTERFACE
+        -fsanitize=address,undefined -fno-omit-frame-pointer)
+    target_link_options(uincampus_options INTERFACE
+        -fsanitize=address,undefined)
+endif()
+
+# ---------------------------------------------------------------
+# Sous-projets
+# ---------------------------------------------------------------
+include(FetchContent)
+FetchContent_Declare(json
+    URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+    SYSTEM)
+FetchContent_MakeAvailable(json)
+
+add_subdirectory(src)
+add_subdirectory(app)
+
+enable_testing()
+
+# Module Examens et surveillances (projet intégrateur, sujet 5)
+add_subdirectory(modules/examens)
