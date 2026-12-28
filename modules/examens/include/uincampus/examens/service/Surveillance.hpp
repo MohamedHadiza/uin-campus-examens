@@ -13,8 +13,8 @@ namespace uin::examens {
 // Invariant : matriculeEnseignant, codeUe et codeSalle sont non vides et sans ';', '\n', '\r'.
 class Surveillance {
   public:
-    Surveillance(std::string matriculeEnseignant, std::string codeUe,
-                 Creneau creneau, std::string codeSalle);
+    Surveillance(std::string matriculeEnseignant, std::string codeUe, Creneau creneau,
+                 std::string codeSalle);
 
     [[nodiscard]] const std::string& matriculeEnseignant() const noexcept;
     [[nodiscard]] const std::string& codeUe() const noexcept;
