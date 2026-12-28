@@ -5,6 +5,11 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <algorithm>
+#include <map>
+#include <random>
+#include <set>
+#include <sstream>
 
 #include "uincampus/examens/common/exceptions/erreurs.hpp"
 #include "uincampus/examens/domaine/epreuve.hpp"
@@ -19,9 +24,18 @@ using namespace uin::examens;
 
 namespace {
 
-constexpr int nombreOptions = 6;
+constexpr int nombreOptions = 9;
 const std::string DOSSIER_IMPORT = "modules/examens/donnees/import/";
 const std::string DOSSIER_EXPORT = "modules/examens/donnees/export/";
+
+/// AJOUT : inscription d'un étudiant à une matière (code UE).
+struct Inscription {
+    std::string matricule;
+    std::string nom;
+    std::string filiere;
+    std::string niveau;
+    std::string codeUe;
+};
 
 /// Données en mémoire pendant l'exécution du programme.
 struct Etat {
@@ -30,6 +44,8 @@ struct Etat {
     std::vector<Salle> salles;
     std::vector<std::string> enseignants;
     std::vector<Surveillance> surveillances;
+    std::vector<Inscription> inscriptions;
+    std::set<std::string> dejaEntre;
 };
 
 /// Affiche le menu principal.
@@ -41,6 +57,9 @@ void afficherMenu() {
               << "4. Répartir les surveillances\n"
               << "5. Exporter les surveillances\n"
               << "6. Afficher les surveillances\n"
+              << "7. Importer les inscriptions étudiants\n"
+              << "8. Contrôle d'accès anti-triche\n"
+              << "9. Répartir les étudiants par salle\n"
               << "0. Quitter\n";
 }
 
@@ -171,6 +190,90 @@ void afficher(const Etat& etat) {
     ExportSurveillances::exporterCsv(std::cout, etat.surveillances);
 }
 
+/// AJOUT : importe inscriptions.csv (matricule;nom;filiere;niveau;code_ue).
+void importerInscriptions(Etat& etat) {
+    const std::string chemin = DOSSIER_IMPORT + "inscriptions.csv";
+    std::ifstream entree(chemin);
+    if (!entree) {
+        throw ErreurFichier("Impossible d'ouvrir " + chemin);
+    }
+    etat.inscriptions.clear();
+    etat.dejaEntre.clear();
+    std::string ligne;
+    std::getline(entree, ligne);
+    while (std::getline(entree, ligne)) {
+        if (ligne.empty()) continue;
+        std::stringstream ss(ligne);
+        Inscription i;
+        std::getline(ss, i.matricule, ';');
+        std::getline(ss, i.nom, ';');
+        std::getline(ss, i.filiere, ';');
+        std::getline(ss, i.niveau, ';');
+        std::getline(ss, i.codeUe, ';');
+        etat.inscriptions.push_back(i);
+    }
+    std::cout << etat.inscriptions.size() << " inscriptions importées.\n";
+}
+
+/// AJOUT : contrôle d'accès. 1 matricule = 1 seule entrée par matière.
+bool controlerAcces(Etat& etat) {
+    std::string matricule, codeUe;
+    if (!lireTexte("Matricule : ", matricule) ||
+        !lireTexte("Code UE (matière, ex MATH101) : ", codeUe)) {
+        return false;
+    }
+    const std::string cle = matricule + "|" + codeUe;
+    if (etat.dejaEntre.count(cle)) {
+        std::cout << "ACCES REFUSE - Déjà entré (anti-triche)\n";
+        return true;
+    }
+    for (const auto& i : etat.inscriptions) {
+        if (i.matricule == matricule && i.codeUe == codeUe) {
+            etat.dejaEntre.insert(cle);
+            std::cout << "ACCES AUTORISE - " << i.nom << ", "
+                      << i.filiere << ", " << i.niveau << "\n";
+            return true;
+        }
+    }
+    std::cout << "ACCES REFUSE - Non inscrit à " << codeUe << "\n";
+    return true;
+}
+
+/// AJOUT : nombre d'étudiants par matière, répartis selon la capacité des salles, ordre mélangé.
+bool repartirEtudiants(Etat& etat) {
+    std::string codeUe;
+    if (!lireTexte("Code UE (matière, ex MATH101) : ", codeUe)) {
+        return false;
+    }
+    std::vector<Inscription> presents;
+    for (const auto& i : etat.inscriptions) {
+        if (i.codeUe == codeUe) presents.push_back(i);
+    }
+    std::cout << codeUe << " : " << presents.size() << " étudiants\n";
+    if (etat.salles.empty()) {
+        std::cout << "Aucune salle. Importe ou crée des salles d'abord.\n";
+        return true;
+    }
+    std::shuffle(presents.begin(), presents.end(),
+                 std::mt19937{std::random_device{}()});
+    std::size_t index = 0;
+    for (const auto& salle : etat.salles) {
+        if (index >= presents.size()) break;
+        int places = salle.capacite();
+        std::cout << "\n" << salle.code() << " (" << places << " places) :\n";
+        for (int place = 1; place <= places && index < presents.size(); ++place, ++index) {
+            const auto& i = presents[index];
+            std::cout << "  Place " << place << " : " << i.matricule << " "
+                      << i.nom << " (" << i.filiere << ", " << i.niveau << ")\n";
+        }
+    }
+    if (index < presents.size()) {
+        std::cout << "\nATTENTION : " << (presents.size() - index)
+                  << " étudiants sans salle, capacité insuffisante.\n";
+    }
+    return true;
+}
+
 }  // namespace
 
 int main() {
@@ -212,6 +315,21 @@ int main() {
                 case 4: repartir(etat); break;
                 case 5: exporterSurveillances(etat); break;
                 case 6: afficher(etat); break;
+                case 7: importerInscriptions(etat); break;
+                case 8:
+                    if (!controlerAcces(etat)) {
+                        std::cout << "\nFin de la saisie, arrêt du programme.\n";
+                        codeRetour = 2;
+                        choix = 0;
+                    }
+                    break;
+                case 9:
+                    if (!repartirEtudiants(etat)) {
+                        std::cout << "\nFin de la saisie, arrêt du programme.\n";
+                        codeRetour = 2;
+                        choix = 0;
+                    }
+                    break;
                 case 0: std::cout << "Au revoir.\n"; break;
                 default: break;
             }
